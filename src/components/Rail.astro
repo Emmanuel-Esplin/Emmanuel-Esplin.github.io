@@ -1,6 +1,6 @@
 ---
-// Pipe that carries gold from the hero down the left margin into each
-// section. Drawn and animated by src/scripts/rail.ts; decorative only.
+// Pipe that carries gold from the hero across the page above each section
+// and down into its label. Drawn and animated by src/scripts/rail.ts; decorative only.
 ---
 
 <svg class="rail" aria-hidden="true" focusable="false"></svg>
@@ -37,11 +37,16 @@
     stroke: rgba(96, 165, 250, 0.28);
     stroke-width: 1.2;
   }
-  .rail-branch {
+  .rail-branch,
+  .rail-run {
     transition: stroke 0.8s var(--ease-out);
   }
   .rail-branch.lit {
-    stroke: rgba(245, 196, 81, 0.7);
+    stroke: rgba(245, 196, 81, 0.85);
+  }
+  /* A loaded section's crossing stays gold */
+  .rail-run.lit {
+    stroke: rgba(245, 196, 81, 0.55);
   }
   .rail-node {
     fill: var(--bg);
