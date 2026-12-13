@@ -4,7 +4,7 @@ import { skills } from '../data/cv';
 const lanes = [skills.degree, skills.work, skills.projects, skills.learning];
 ---
 
-<section id="skills">
+<section id="skills" data-rows={lanes.reduce((n, l) => n + l.items.length, 0)}>
   <div class="container">
     <p class="section-label">// skills</p>
     <h2 class="section-title">Studied, built, and learning</h2>

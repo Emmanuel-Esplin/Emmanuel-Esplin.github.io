@@ -2,7 +2,7 @@
 import { education, certifications } from '../data/cv';
 ---
 
-<section id="education">
+<section id="education" data-rows={Object.values(education.modules).flat().length + certifications.length}>
   <div class="container">
     <p class="section-label">// education</p>
     <h2 class="section-title">Formal foundation</h2>

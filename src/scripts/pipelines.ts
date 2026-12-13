@@ -180,6 +180,11 @@ function buildLayout(w: number, h: number): Layout {
   };
 }
 
+/** Where gold leaves the hero canvas, or null when the hero uses the band layout. */
+export function drainX(w: number, h: number): number | null {
+  return w >= BAND_BREAKPOINT ? buildLayout(w, h).blocks[2].x : null;
+}
+
 interface Mote extends Pt {
   px: number;
   py: number;
