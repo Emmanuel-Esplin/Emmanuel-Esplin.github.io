@@ -104,7 +104,7 @@ const projects = await getProjects();
     cursor: pointer;
     transition:
       color 0.2s,
-      background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background 0.3s var(--ease-out);
   }
   .view-toggle button:hover {
     color: var(--fg);
@@ -128,7 +128,7 @@ const projects = await getProjects();
     display: block;
   }
   .view-changed .view {
-    animation: view-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: view-in 0.55s var(--ease-out);
   }
   @keyframes view-in {
     from {

@@ -19,9 +19,23 @@ const links = [
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-    <a href="/cv" class="btn cv-btn">CV</a>
+    <div class="actions">
+      <!-- Opens CommandPalette.astro; needs JS, so hidden until the .js class is set -->
+      <button type="button" class="palette-btn" data-palette-open aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K /">
+        <span class="mag" aria-hidden="true">⌕</span>
+        <kbd aria-hidden="true">⌘K</kbd>
+      </button>
+      <a href="/cv" class="btn cv-btn">CV</a>
+    </div>
   </div>
 </header>
+
+<script>
+  // Show the shortcut this visitor's keyboard actually uses.
+  if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) {
+    for (const k of document.querySelectorAll('.palette-btn kbd')) k.textContent = 'Ctrl K';
+  }
+</script>
 
 <style>
   .nav {
@@ -68,6 +82,42 @@ const links = [
   .cv-btn {
     padding: 8px 16px;
   }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .palette-btn {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 10px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--fg-muted);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+  :global(.js) .palette-btn {
+    display: inline-flex;
+  }
+  .palette-btn:hover {
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+  .mag {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .palette-btn kbd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
   @keyframes blink {
     50% {
       opacity: 0;
@@ -79,7 +129,8 @@ const links = [
     }
   }
   @media (max-width: 760px) {
-    nav {
+    nav,
+    .palette-btn kbd {
       display: none;
     }
   }

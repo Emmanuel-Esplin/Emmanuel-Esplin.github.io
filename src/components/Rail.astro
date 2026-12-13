@@ -38,7 +38,7 @@
     stroke-width: 1.2;
   }
   .rail-branch {
-    transition: stroke 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: stroke 0.8s var(--ease-out);
   }
   .rail-branch.lit {
     stroke: rgba(245, 196, 81, 0.7);
@@ -78,7 +78,7 @@
     margin-left: 0.9em;
     color: var(--fg-muted);
     opacity: 0;
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.5s var(--ease-out);
   }
   .load-status.is-loading {
     opacity: 0.6;
@@ -90,7 +90,7 @@
     color: #f5c451;
   }
   .section-label.is-loaded {
-    animation: label-loaded 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: label-loaded 1.2s var(--ease-out);
   }
   @keyframes label-loaded {
     from {
