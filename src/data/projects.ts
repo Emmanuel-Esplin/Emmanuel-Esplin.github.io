@@ -16,6 +16,8 @@ export interface Project {
   demo?: string;
   /** Shows the project as a full-width flagship card with this screenshot. */
   image?: { src: string; alt: string; width: number; height: number };
+  /** Data flow drawn in the list view's preview: sources → stages → output. Keep it true to the repo. */
+  flow: { from: string[]; through: string[]; to: string };
 }
 
 export interface ProjectWithStats extends Project {
@@ -27,6 +29,7 @@ export interface ProjectWithStats extends Project {
 export const projects: Project[] = [
   {
     repo: 'sa-property-lakehouse',
+    flow: { from: ['Stats SA', 'SARB'], through: ['Bronze', 'Silver', 'Gold'], to: 'Dashboard' },
     title: 'SA Property Lakehouse',
     category: 'Data Engineering',
     summary:
@@ -49,6 +52,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'f1-race-analytics',
+    flow: { from: ['Jolpica', 'OpenF1'], through: ['Bronze', 'Silver', 'Gold'], to: 'Streamlit' },
     title: 'F1 Race Analytics',
     category: 'Data Engineering',
     summary: 'Formula 1 lakehouse from 2023 onward: race winners, lap leaders, crashes, Safety Car time lost and penalties.',
@@ -63,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'ai-pulse',
+    flow: { from: ['Hacker News', 'Hugging Face', 'arXiv', 'Claude'], through: ['Bronze', 'Silver', 'Gold'], to: 'Trend marts' },
     title: 'AI Pulse: AI Trends Lakehouse',
     category: 'Data Engineering',
     summary:
@@ -78,6 +83,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'ipl-cricket-analytics',
+    flow: { from: ['Cricsheet'], through: ['Bronze', 'Silver', 'Gold'], to: 'Streamlit' },
     title: 'IPL Cricket Analytics',
     category: 'Data Engineering',
     summary: 'Ball-by-ball lakehouse over every IPL match since 2008: team results, strike rates, leaderboards and batter-v-bowler matchups.',
@@ -90,6 +96,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'nyc-taxi-pipeline',
+    flow: { from: ['NYC TLC'], through: ['Raw', 'Staging', 'Star schema'], to: 'Metabase' },
     title: 'NYC Taxi Data Pipeline',
     category: 'Data Engineering',
     summary: 'End-to-end batch pipeline that turns raw NYC taxi files into a tested star schema and a Metabase dashboard.',
@@ -110,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'portfolio-api-tests',
+    flow: { from: ['This site', 'GitHub API'], through: ['Playwright', 'zod'], to: 'CI' },
     title: 'Playwright API Test Suite',
     category: 'Test Automation',
     summary: 'Automated API tests for this site and the GitHub REST API that feeds its project list.',
@@ -122,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'SQL-Projects',
+    flow: { from: ['CSV import'], through: ['MySQL', 'Views'], to: 'FastAPI app' },
     title: 'Diamond Tracker & Business Databases',
     category: 'Data Modelling',
     summary: 'Relational models of real business processes, including a working web app for tracking diamonds.',
@@ -135,6 +144,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'de-cookbook-practice',
+    flow: { from: ['CSV', 'JSON', 'Parquet', 'XML'], through: ['PySpark', 'Delta Lake'], to: 'pytest + CI' },
     title: 'Spark Data Engineering Practice',
     category: 'Data Engineering',
     summary: "Batch ETL recipes worked through from Packt's Data Engineering with Databricks Cookbook, rebuilt as a tested project.",
@@ -147,6 +157,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'Python_Projects',
+    flow: { from: ['Gold prices', 'Housing data'], through: ['pandas', 'Models'], to: 'Predictions' },
     title: 'Python Analytics & Automation',
     category: 'Analytics & ML',
     summary: 'Analysis and prediction scripts, plus a small PDF utility.',
@@ -159,6 +170,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'Data_Science_Fundamentals',
+    flow: { from: ['HR data'], through: ['pandas', 'scikit-learn'], to: 'Evaluation' },
     title: 'Data Science Fundamentals',
     category: 'Analytics & ML',
     summary: 'Reproducible notebooks covering NumPy, pandas and introductory machine learning.',
@@ -171,6 +183,7 @@ export const projects: Project[] = [
   },
   {
     repo: 'R_Projects',
+    flow: { from: ['Sales', 'Banking', 'Education'], through: ['Tests', 'Models'], to: 'Findings' },
     title: 'Statistical Analysis in R',
     category: 'Statistics',
     summary: 'Statistical tests and models on sales, banking and education datasets.',

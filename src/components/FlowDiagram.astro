@@ -1,0 +1,171 @@
+---
+// A project's data flow as a small animated pipeline: sources at the top,
+// stages down the middle, the output at the bottom. Lit dashes run along each
+// pipe with CSS only, so a hidden diagram costs nothing.
+import type { Project } from '../data/projects';
+
+interface Props {
+  flow: Project['flow'];
+}
+
+const { flow } = Astro.props;
+// Drawn top to bottom at about the size it is shown, so labels stay legible
+// in the preview panel: sources across the top, stages down the middle.
+const W = 420;
+const CX = W / 2;
+const DOT_Y = 36;
+const BOX_W = 132;
+const BOX_H = 30;
+const FIRST_Y = 96;
+const STEP = 50;
+
+const tone = (name: string) => (/bronze|silver|gold/i.test(name) ? name.toLowerCase() : 'blue');
+
+const n = flow.from.length;
+const sources = flow.from.map((label, i) => ({
+  label,
+  x: n === 1 ? CX : 60 + (i * (W - 120)) / (n - 1),
+}));
+
+const stages = flow.through.map((label, i) => ({ label, y: FIRST_Y + i * STEP, tone: tone(label) }));
+const OUT_Y = FIRST_Y + stages.length * STEP;
+const H = OUT_Y + BOX_H / 2 + 4;
+
+const inlet = FIRST_Y - BOX_H / 2;
+const pipes = [
+  ...sources.map((s) => ({
+    d: `M ${s.x} ${DOT_Y} C ${s.x} ${DOT_Y + 30} ${CX} ${inlet - 30} ${CX} ${inlet}`,
+    tone: 'raw',
+  })),
+  ...stages.map((s, i) => ({
+    d: `M ${CX} ${s.y + BOX_H / 2} V ${(stages[i + 1]?.y ?? OUT_Y) - BOX_H / 2}`,
+    tone: s.tone,
+  })),
+];
+---
+
+<svg class="flow" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${flow.from.join(', ')} → ${flow.through.join(' → ')} → ${flow.to}`}>
+  {pipes.map((p) => <path d={p.d} class="pipe" />)}
+  {pipes.map((p, i) => <path d={p.d} class={`lit ${p.tone} d${i % 4}`} />)}
+  {
+    sources.map((s) => (
+      <g>
+        <circle cx={s.x} cy={DOT_Y} r="3.5" class="src" />
+        <text x={s.x} y={DOT_Y - 16} text-anchor="middle" class="label">
+          {s.label}
+        </text>
+      </g>
+    ))
+  }
+  {
+    stages.map((s) => (
+      <g class={`stage ${s.tone}`}>
+        <rect x={CX - BOX_W / 2} y={s.y - BOX_H / 2} width={BOX_W} height={BOX_H} rx="4" />
+        <text x={CX} y={s.y} text-anchor="middle">
+          {s.label}
+        </text>
+      </g>
+    ))
+  }
+  <g class="out">
+    <rect x={CX - BOX_W / 2} y={OUT_Y - BOX_H / 2} width={BOX_W} height={BOX_H} rx="4" />
+    <text x={CX} y={OUT_Y} text-anchor="middle">{flow.to}</text>
+  </g>
+</svg>
+
+<style>
+  .flow {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    height: auto;
+    overflow: visible;
+  }
+  text {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    dominant-baseline: central;
+    fill: var(--fg);
+  }
+  .label {
+    fill: var(--fg-muted);
+  }
+  path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .pipe {
+    stroke: rgba(96, 165, 250, 0.28);
+    stroke-width: 1.2;
+  }
+  .lit {
+    stroke-width: 2;
+    stroke-dasharray: 10 110;
+    animation: flow 1.8s linear infinite;
+  }
+  .d1 {
+    animation-delay: -0.45s;
+  }
+  .d2 {
+    animation-delay: -0.9s;
+  }
+  .d3 {
+    animation-delay: -1.35s;
+  }
+  .raw,
+  .blue {
+    stroke: var(--accent-2);
+  }
+  .bronze {
+    --tone: #d4915a;
+  }
+  .silver {
+    --tone: #cbd5e1;
+  }
+  .gold {
+    --tone: #f5c451;
+  }
+  path.bronze,
+  path.silver,
+  path.gold {
+    stroke: var(--tone);
+  }
+  .src {
+    fill: var(--accent-2);
+  }
+  rect {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+  }
+  .stage.bronze rect,
+  .stage.silver rect,
+  .stage.gold rect {
+    stroke: var(--tone);
+  }
+  .stage.bronze text,
+  .stage.silver text,
+  .stage.gold text {
+    fill: var(--tone);
+    font-weight: 600;
+  }
+  .out rect {
+    stroke: var(--accent-2);
+    stroke-dasharray: 3 3;
+  }
+  @keyframes flow {
+    from {
+      stroke-dashoffset: 120;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lit {
+      animation: none;
+      stroke-dasharray: none;
+      opacity: 0.45;
+    }
+  }
+</style>
