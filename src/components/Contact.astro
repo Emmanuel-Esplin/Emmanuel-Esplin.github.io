@@ -8,7 +8,7 @@ const links = [
 ].filter(Boolean) as { label: string; value: string; href: string }[];
 ---
 
-<section id="contact">
+<section id="contact" data-rows={links.length}>
   <div class="container">
     <div class="panel reveal box">
       <p class="section-label">// contact</p>

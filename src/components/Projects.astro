@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 const projects = await getProjects();
 ---
 
-<section id="projects">
+<section id="projects" data-rows={projects.length}>
   <div class="container">
     <p class="section-label">// projects</p>
     <h2 class="section-title">Built on GitHub</h2>
