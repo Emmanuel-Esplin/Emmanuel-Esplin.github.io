@@ -1,0 +1,247 @@
+---
+// List view of the projects: one dense row each, with a sticky preview that
+// draws the hovered or focused project's data flow. Shown when the visitor
+// picks "List" in Projects.astro.
+import type { ProjectWithStats } from '../data/projects';
+import FlowDiagram from './FlowDiagram.astro';
+
+interface Props {
+  projects: ProjectWithStats[];
+}
+
+const { projects } = Astro.props;
+const month = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '';
+---
+
+<div class="list-view">
+  <ol class="rows">
+    {
+      projects.map((p, i) => (
+        <li>
+          <a href={p.url} target="_blank" rel="noopener noreferrer" data-preview={i} class:list={['row', { active: i === 0 }]}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            <span class="main">
+              <span class="title">
+                {p.title} <span aria-hidden="true">↗</span>
+              </span>
+              <span class="route">
+                {p.flow.from.join(', ')} <span aria-hidden="true">→</span> {p.flow.to}
+              </span>
+              <span class="sr-only">{p.summary}</span>
+            </span>
+            <span class="cat">{p.category}</span>
+            <span class="when">{month(p.updated)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Repeats the rows' content visually, so screen readers skip it. -->
+  <div class="preview panel" aria-hidden="true">
+    {
+      projects.map((p, i) => (
+        <figure class="pv" data-pv={i} hidden={i !== 0}>
+          <p class="pv-cat">
+            {p.category}
+            {p.demo && <span> · live dashboard</span>}
+          </p>
+          <h3>{p.title}</h3>
+          <FlowDiagram flow={p.flow} />
+          <p class="pv-summary">{p.summary}</p>
+          <div class="pv-stack">
+            {p.stack.slice(0, 6).map((s) => (
+              <span class="chip">{s}</span>
+            ))}
+          </div>
+        </figure>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Hovering or focusing a row swaps the preview to that project.
+  for (const view of document.querySelectorAll<HTMLElement>('.list-view')) {
+    const rows = [...view.querySelectorAll<HTMLAnchorElement>('[data-preview]')];
+    const figs = [...view.querySelectorAll<HTMLElement>('[data-pv]')];
+    let current = '0';
+    const show = (i: string | undefined) => {
+      if (i === undefined || i === current) return;
+      current = i;
+      rows.forEach((r) => r.classList.toggle('active', r.dataset.preview === i));
+      figs.forEach((f) => (f.hidden = f.dataset.pv !== i));
+    };
+    for (const r of rows) {
+      r.addEventListener('pointerenter', () => show(r.dataset.preview));
+      r.addEventListener('focus', () => show(r.dataset.preview));
+    }
+  }
+</script>
+
+<style>
+  .list-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 2.4ch minmax(0, 1fr) auto;
+    grid-template-areas: 'idx main when' 'idx main cat';
+    column-gap: 18px;
+    align-items: baseline;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    position: relative;
+    transition:
+      background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* lit bar on the left of the active row */
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2);
+    transform: scaleY(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .row.active {
+    background: rgba(34, 211, 238, 0.05);
+    padding-left: 20px;
+  }
+  .row.active::before {
+    transform: scaleY(1);
+  }
+  .row:hover .title,
+  .row:focus-visible .title {
+    color: var(--accent-2);
+  }
+  .idx {
+    grid-area: idx;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-3);
+  }
+  .main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .route {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+  .cat,
+  .when {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .cat {
+    grid-area: cat;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-3);
+  }
+  .when {
+    grid-area: when;
+  }
+  .preview {
+    position: sticky;
+    top: 96px;
+  }
+  .pv {
+    margin: 0;
+    animation: pv-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pv-cat {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-3);
+    margin: 0 0 8px;
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  .pv-summary {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    margin: 18px 0 16px;
+  }
+  .pv-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @keyframes pv-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  /* Narrow screens: rows only; the route line carries the flow. */
+  @media (max-width: 899px) {
+    .list-view {
+      grid-template-columns: 1fr;
+    }
+    .row {
+      grid-template-columns: 2.4ch auto 1fr;
+      grid-template-areas: 'idx main main' 'idx cat when';
+      row-gap: 6px;
+    }
+    .cat {
+      text-align: left;
+    }
+    .preview {
+      display: none;
+    }
+    .row.active {
+      background: none;
+      padding-left: 12px;
+    }
+    .row.active::before {
+      transform: scaleY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv {
+      animation: none;
+    }
+  }
+</style>

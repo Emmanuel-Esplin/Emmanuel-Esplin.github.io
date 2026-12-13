@@ -2,6 +2,7 @@
 import { getProjects } from '../data/projects';
 import { profile } from '../data/cv';
 import ProjectCard from './ProjectCard.astro';
+import ProjectList from './ProjectList.astro';
 
 const projects = await getProjects();
 ---
@@ -9,9 +10,23 @@ const projects = await getProjects();
 <section id="projects" data-rows={projects.length}>
   <div class="container">
     <p class="section-label">// projects</p>
-    <h2 class="section-title">Built on GitHub</h2>
-    <div class="grid">
+    <div class="head">
+      <h2 class="section-title">Built on GitHub</h2>
+      <!-- Needs JS, so it is hidden until the .js class is set -->
+      <div class="view-toggle" role="group" aria-label="Project layout">
+        <button type="button" data-view="gallery" aria-pressed="true">
+          <span aria-hidden="true">▦</span> Gallery
+        </button>
+        <button type="button" data-view="list" aria-pressed="false">
+          <span aria-hidden="true">☰</span> List
+        </button>
+      </div>
+    </div>
+    <div class="view view-gallery grid">
       {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <div class="view view-list">
+      <ProjectList projects={projects} />
     </div>
     <p class="more">
       <a href={profile.github} target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
@@ -19,11 +34,107 @@ const projects = await getProjects();
   </div>
 </section>
 
+<script>
+  // Gallery or list, remembered between visits.
+  const KEY = 'projects-view';
+  const section = document.getElementById('projects');
+  const buttons = [...(section?.querySelectorAll<HTMLButtonElement>('.view-toggle button') ?? [])];
+
+  function setView(view: string, animate: boolean) {
+    if (!section) return;
+    section.dataset.view = view;
+    section.classList.toggle('view-changed', animate);
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+  }
+
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch {
+    // storage blocked: default to gallery
+  }
+  setView(saved === 'list' ? 'list' : 'gallery', false);
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const view = b.dataset.view ?? 'gallery';
+      if (section?.dataset.view === view) return;
+      setView(view, true);
+      try {
+        localStorage.setItem(KEY, view);
+      } catch {
+        // not saved; the choice still applies for this visit
+      }
+    });
+  }
+</script>
+
 <style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .head .section-title {
+    margin-bottom: 0;
+  }
+  .view-toggle {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 3px;
+    gap: 3px;
+  }
+  :global(.js) .view-toggle {
+    display: inline-flex;
+  }
+  .view-toggle button {
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+    background: none;
+    border: 0;
+    border-radius: 2px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .view-toggle button:hover {
+    color: var(--fg);
+  }
+  .view-toggle button[aria-pressed='true'] {
+    color: var(--bg);
+    background: var(--accent-2);
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
+  }
+  .view-list {
+    display: none;
+  }
+  section[data-view='list'] .view-gallery {
+    display: none;
+  }
+  section[data-view='list'] .view-list {
+    display: block;
+  }
+  .view-changed .view {
+    animation: view-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes view-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
   }
   .more {
     margin-top: 32px;
@@ -32,6 +143,11 @@ const projects = await getProjects();
   @media (max-width: 400px) {
     .grid {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view-changed .view {
+      animation: none;
     }
   }
 </style>
