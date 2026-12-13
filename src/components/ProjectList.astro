@@ -104,8 +104,8 @@ const month = (iso?: string) =>
     color: var(--fg);
     position: relative;
     transition:
-      background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      background var(--dur) var(--ease-out),
+      padding var(--dur) var(--ease-out);
   }
   /* lit bar on the left of the active row */
   .row::before {
@@ -118,7 +118,7 @@ const month = (iso?: string) =>
     background: var(--accent-2);
     box-shadow: 0 0 10px var(--accent-2);
     transform: scaleY(0);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform var(--dur) var(--ease-out);
   }
   .row.active {
     background: rgba(34, 211, 238, 0.05);
@@ -147,7 +147,7 @@ const month = (iso?: string) =>
   .title {
     font-size: 1.12rem;
     font-weight: 600;
-    transition: color 0.2s;
+    transition: color var(--dur-fast);
   }
   .route {
     font-family: var(--font-mono);
@@ -177,7 +177,7 @@ const month = (iso?: string) =>
   }
   .pv {
     margin: 0;
-    animation: pv-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: pv-in 0.5s var(--ease-out);
   }
   .pv-cat {
     font-family: var(--font-mono);
