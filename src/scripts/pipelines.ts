@@ -117,37 +117,45 @@ interface Layout {
   labels: boolean;
 }
 
-// Wide screens: the pipeline sits right of the hero text. Narrower screens: it
-// runs as a band across the top, and Hero.astro pushes the text below it.
-export const BAND_BREAKPOINT = 1200;
-export const BAND_HEIGHT = 190;
+// The pipeline runs as a band under the hero text, across the content
+// column, at every width. Hero.astro reserves the space with padding below
+// the buttons; startPipelines measures where the buttons end.
+const BAND_GAP = 36; // between the buttons and the band
 
-function buildLayout(w: number, h: number): Layout {
-  const wide = w >= BAND_BREAKPOINT;
-  const count = wide ? SOURCES.length : w < 520 ? 4 : 6;
-  const bw = wide ? 74 : 58;
-  const bh = wide ? 40 : 32;
+/** Height of the band at this width. Keep in step with the padding in Hero.astro. */
+export function bandHeight(w: number) {
+  return w >= 1000 ? 220 : w >= 520 ? 190 : 160;
+}
 
-  let sx: number, top: number, bottom: number, cy: number, layerXs: number[];
-  if (wide) {
-    // Keep clear of the text column: container is 1120px, the summary 620px.
-    const textRight = (w - Math.min(w - 48, 1120)) / 2 + 700;
-    sx = Math.max(w * 0.58, textRight);
-    const right = w - Math.max(60, (w - 1120) / 2 - 40);
-    const span = right - sx;
-    layerXs = [sx + span * 0.42, sx + span * 0.66, sx + span * 0.9];
-    top = h * 0.16;
-    bottom = h * 0.84;
-    cy = h * 0.5;
-  } else {
-    sx = w * 0.24;
-    layerXs = [w * 0.46, w * 0.67, w * 0.88];
-    top = 26;
-    bottom = BAND_HEIGHT - 34;
-    cy = BAND_HEIGHT * 0.5;
-  }
+function column(w: number) {
+  // Matches .container: min(1120px, 100% - 32px), centred.
+  const span = Math.min(w - 32, 1120);
+  return { left: (w - span) / 2, span };
+}
 
-  const blocks: Block[] = LAYERS.map((l, i) => ({ ...l, x: layerXs[i], y: cy, w: bw, h: bh, glow: 0 }));
+function boxWidth(w: number) {
+  return w >= 700 ? 74 : 58;
+}
+
+function layerXs(w: number) {
+  const { left, span } = column(w);
+  const bw = boxWidth(w);
+  return [left + span * 0.5, left + span * 0.72, left + span - bw / 2 - 4];
+}
+
+function buildLayout(w: number, h: number, bandTop: number): Layout {
+  const count = w >= 1000 ? SOURCES.length : w >= 520 ? 6 : 4;
+  const labels = w >= 700;
+  const bw = boxWidth(w);
+  const bh = labels ? 40 : 32;
+  const { left } = column(w);
+
+  const sx = left + 4;
+  const top = bandTop + 18;
+  const bottom = bandTop + bandHeight(w) - 14;
+  const cy = (top + bottom) / 2;
+
+  const blocks: Block[] = LAYERS.map((l, i) => ({ ...l, x: layerXs(w)[i], y: cy, w: bw, h: bh, glow: 0 }));
   const bronze = blocks[0];
   const inlet: Pt = { x: bronze.x - bw / 2, y: cy };
 
@@ -167,22 +175,23 @@ function buildLayout(w: number, h: number): Layout {
   const links = [
     line({ x: blocks[0].x + bw / 2, y: cy }, { x: blocks[1].x - bw / 2, y: cy }),
     line({ x: blocks[1].x + bw / 2, y: cy }, { x: blocks[2].x - bw / 2, y: cy }),
-    // Gold drains into the page; in the band it stops above the text.
-    line({ x: blocks[2].x, y: cy + bh / 2 }, { x: blocks[2].x, y: wide ? h + 20 : BAND_HEIGHT + 10 }),
+    // Gold drains down out of the hero, where the section rail picks it up.
+    line({ x: blocks[2].x, y: cy + bh / 2 }, { x: blocks[2].x, y: h + 20 }),
   ];
 
   return {
     sources,
     blocks,
     links,
-    world: wide ? { x0: 0, x1: sx - 40, y0: 0, y1: h } : { x0: 0, x1: sx - 24, y0: 0, y1: BAND_HEIGHT },
-    labels: wide || w >= 700,
+    // Records drift through the whole hero above the band.
+    world: { x0: 0, x1: w, y0: 0, y1: Math.max(40, bandTop - 12) },
+    labels,
   };
 }
 
-/** Where gold leaves the hero canvas, or null when the hero uses the band layout. */
-export function drainX(w: number, h: number): number | null {
-  return w >= BAND_BREAKPOINT ? buildLayout(w, h).blocks[2].x : null;
+/** Where gold leaves the hero canvas, so the section rail can start under it. */
+export function drainX(w: number): number {
+  return layerXs(w)[2];
 }
 
 interface Mote extends Pt {
@@ -252,16 +261,8 @@ export function startPipelines(canvas: HTMLCanvasElement, hero: HTMLElement) {
     const { x0, x1, y0, y1 } = layout.world;
     const x = x0 + rand() * (x1 - x0);
     const y = y0 + rand() * (y1 - y0);
-    // Pull toward the source nearest in height, with a little randomness.
-    let target = 0;
-    let best = Infinity;
-    layout.sources.forEach((s, i) => {
-      const d = Math.abs(s.y - y) + rand() * 60;
-      if (d < best) {
-        best = d;
-        target = i;
-      }
-    });
+    // Every source sits in the band below, so each record picks one at random.
+    const target = Math.floor(rand() * layout.sources.length);
     return { x, y, px: x, py: y, target, color: WORLD[Math.floor(rand() * WORLD.length)], age: fresh ? 0 : 1000 };
   }
 
@@ -331,7 +332,12 @@ export function startPipelines(canvas: HTMLCanvasElement, hero: HTMLElement) {
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    layout = buildLayout(width, height);
+    // The band starts under the hero's buttons (Hero.astro reserves the room).
+    const ctas = hero.querySelector('.ctas');
+    const below = ctas
+      ? ctas.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + BAND_GAP
+      : height - bandHeight(width);
+    layout = buildLayout(width, height, Math.min(below, height - bandHeight(width) - 8));
     const area = (layout.world.x1 - layout.world.x0) * (layout.world.y1 - layout.world.y0);
     motes = Array.from({ length: Math.min(140, Math.floor(area / 3200)) }, () => spawnMote(false));
     packets = [];
@@ -349,7 +355,7 @@ export function startPipelines(canvas: HTMLCanvasElement, hero: HTMLElement) {
       const dy = s.y - m.y;
       const dist = Math.hypot(dx, dy) || 1;
       // Gentle drift far away; the pull strengthens close to the source.
-      const pull = 0.012 + Math.min(0.25, 6 / dist);
+      const pull = 0.028 + Math.min(0.25, 6 / dist);
       const wander = field(m.x, m.y, t) * Math.min(1, dist / 160) * 0.018;
       m.px = m.x;
       m.py = m.y;
@@ -400,7 +406,7 @@ export function startPipelines(canvas: HTMLCanvasElement, hero: HTMLElement) {
     ctx!.lineWidth = 1.2;
     ctx!.lineCap = 'round';
     for (const m of motes) {
-      ctx!.globalAlpha = Math.min(1, m.age / 900) * 0.55;
+      ctx!.globalAlpha = Math.min(1, m.age / 900) * 0.4;
       ctx!.strokeStyle = m.color;
       ctx!.beginPath();
       ctx!.moveTo(m.px, m.py);
@@ -460,18 +466,21 @@ export function startPipelines(canvas: HTMLCanvasElement, hero: HTMLElement) {
   }
 
   resize();
-  // Labels are drawn on canvas, so redraw once the web font is ready.
-  document.fonts?.ready.then(() => drawStatic());
 
   // Start mid-run, with packets already in the pipes.
   const warm = () => {
     for (let i = 0; i < 300; i++) update(16);
   };
   warm();
+  // Web fonts move the buttons and change the canvas labels: lay out again once they load.
+  document.fonts?.ready.then(() => {
+    resize();
+    warm();
+    if (reduceMotion) draw();
+  });
 
   if (reduceMotion) {
     draw();
-    document.fonts?.ready.then(() => draw());
     return;
   }
 

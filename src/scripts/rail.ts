@@ -3,8 +3,7 @@
 // scrolls into view a packet rides the rail into its branch, and the
 // section's label reports `✓ loaded · N rows` (N comes from its data).
 //
-// The rail is drawn only when the hero uses its wide layout and the margin
-// has room; otherwise the labels still load, without the pipe. Reduced motion
+// The rail is drawn only when the left margin has room; otherwise the labels still load, without the pipe. Reduced motion
 // marks sections loaded straight away.
 
 import { drainX } from './pipelines';
@@ -96,8 +95,7 @@ export function startRail(main: HTMLElement, svg: SVGSVGElement) {
     svg.replaceChildren();
     const mainBox = main.getBoundingClientRect();
     const left = stops[0]?.label.getBoundingClientRect().left - mainBox.left;
-    const drain =
-      hero && canvas instanceof HTMLCanvasElement ? drainX(canvas.clientWidth, canvas.clientHeight) : null;
+    const drain = canvas instanceof HTMLCanvasElement ? drainX(canvas.clientWidth) : null;
     active = drain !== null && left >= MIN_GUTTER && stops.length > 0;
     svg.style.display = active ? '' : 'none';
     for (const s of stops) {

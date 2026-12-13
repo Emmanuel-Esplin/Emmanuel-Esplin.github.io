@@ -44,15 +44,15 @@ import { profile } from '../data/cv';
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(90deg, rgba(7, 8, 13, 0.9) 0%, rgba(7, 8, 13, 0.7) 40%, rgba(7, 8, 13, 0) 60%),
-      linear-gradient(0deg, var(--bg) 0%, transparent 20%);
+    background: linear-gradient(0deg, var(--bg) 0%, transparent 5%);
     pointer-events: none;
   }
   .hero-content {
     position: relative;
     z-index: 1;
-    padding: 80px 0;
+    /* The bottom padding is the pipeline band's room: bandHeight() in
+       pipelines.ts plus the gap under the buttons. */
+    padding: 56px 0 262px;
   }
   h1 {
     font-size: clamp(2.6rem, 8vw, 5.2rem);
@@ -80,19 +80,14 @@ import { profile } from '../data/cv';
     flex-wrap: wrap;
     gap: 14px;
   }
-  /* Below 1200px the pipeline runs as a band across the top (BAND_HEIGHT in
-     pipelines.ts), so the text starts under it. */
-  @media (max-width: 1199px) {
-    .hero {
-      align-items: flex-start;
-    }
-    .hero::after {
-      background:
-        linear-gradient(180deg, transparent 0, transparent 170px, rgba(7, 8, 13, 0.82) 230px),
-        linear-gradient(0deg, var(--bg) 0%, transparent 20%);
-    }
+  @media (max-width: 999px) {
     .hero-content {
-      padding: 210px 0 64px;
+      padding: 48px 0 232px;
+    }
+  }
+  @media (max-width: 519px) {
+    .hero-content {
+      padding-bottom: 202px;
     }
   }
 </style>
