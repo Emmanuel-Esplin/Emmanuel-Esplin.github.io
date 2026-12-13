@@ -31,7 +31,7 @@ Empty fields are hidden, so nothing half-finished shows. Search for `TODO` in `s
 src/
 ├─ data/          # CV and project content
 ├─ components/    # one component per page section
-├─ scripts/       # flowfield.ts: generative hero background
+├─ scripts/       # pipelines.ts: animated data-pipeline hero background
 ├─ layouts/       # Base.astro: SEO, fonts, scroll reveal
 ├─ pages/         # index.astro (portfolio), cv.astro (print / ATS CV)
 └─ styles/        # global.css: HUD theme tokens
