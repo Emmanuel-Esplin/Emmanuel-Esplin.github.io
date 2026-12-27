@@ -11,8 +11,8 @@ import { profile } from '../data/cv';
     <p class="summary">{profile.summary}</p>
     <div class="ctas">
       <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href={profile.github} class="btn btn-primary" target="_blank" rel="noopener noreferrer">See the code on GitHub ↗</a>
       <a href="/cv" class="btn">Download CV</a>
-      <a href={profile.github} class="btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </div>
 </section>

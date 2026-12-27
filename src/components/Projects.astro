@@ -29,7 +29,8 @@ const projects = await getProjects();
       <ProjectList projects={projects} />
     </div>
     <p class="more">
-      <a href={profile.github} target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
+      Every project's code, tests and CI runs are public.
+      <a href={profile.github} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub ↗</a>
     </p>
   </div>
 </section>
@@ -139,6 +140,11 @@ const projects = await getProjects();
   .more {
     margin-top: 32px;
     font-family: var(--font-mono);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    color: var(--fg-muted);
   }
   @media (max-width: 400px) {
     .grid {

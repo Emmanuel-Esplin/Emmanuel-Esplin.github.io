@@ -12,7 +12,7 @@ import { education, certifications } from '../data/cv';
           <h3>{education.degree}</h3>
           <p class="inst">{education.institution}</p>
         </div>
-        {education.year && <span class="chip">Graduated {education.year}</span>}
+        {education.completed && <span class="chip">Completed {education.completed}{education.graduation && ` · graduation ${education.graduation}`}</span>}
       </div>
       <div class="modules">
         {
