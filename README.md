@@ -1,6 +1,6 @@
 # Emmanuel Esplin · CV & Portfolio
 
-Personal CV and project portfolio for a Business Informatics graduate focused on data and automation.
+Personal CV and project portfolio for an IT Manager and Business Informatics graduate focused on data and automation. The printable CV points hiring managers to the site, and the site points them to the code on GitHub.
 Built with [Astro](https://astro.build) + TypeScript and hosted free on GitHub Pages.
 
 **Live:** <https://emmanuel-esplin.github.io> · **Printable CV:** <https://emmanuel-esplin.github.io/cv>

@@ -4,7 +4,8 @@ import { profile, education, experience, certifications, skills } from '../data/
 import { projects } from '../data/projects';
 
 const cvProjects = projects.filter((p) => p.onCv);
-const contact = [profile.location, profile.email, profile.linkedin, profile.github].filter(Boolean);
+// The CV points hiring managers to the website, which links on to GitHub.
+const contact = [profile.location, profile.email, profile.linkedin, profile.website].filter(Boolean);
 ---
 
 <!doctype html>
@@ -41,7 +42,7 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.gith
         <h2>Education</h2>
         <div class="row">
           <strong>{education.degree}</strong>
-          <span>{education.year}</span>
+          <span>Completed {education.completed}{education.graduation && ` · graduation ${education.graduation}`}</span>
         </div>
         <p class="sub">{education.institution}</p>
         <p>
@@ -62,11 +63,13 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.gith
                   </strong>
                   <span>{job.period}</span>
                 </div>
-                <ul>
-                  {job.points.map((p) => (
-                    <li>{p}</li>
-                  ))}
-                </ul>
+                {job.points.length > 0 && (
+                  <ul>
+                    {job.points.map((p) => (
+                      <li>{p}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </section>
@@ -75,11 +78,15 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.gith
 
       <section>
         <h2>Projects</h2>
+        <p class="sub">
+          Diagrams, write-ups and links to the code for every project:{' '}
+          <a href={`${profile.website}/#projects`}>{profile.website.replace(/^https?:\/\//, '')}</a>
+        </p>
         {
           cvProjects.map((p) => (
             <div class="item">
               <div class="row">
-                <strong><a href={`${profile.github}/${p.repo}`}>{p.title}</a></strong>
+                <strong><a href={`${profile.website}/#projects`}>{p.title}</a></strong>
                 <span>{p.stack.slice(0, 4).join(' · ')}</span>
               </div>
               <ul>

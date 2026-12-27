@@ -17,11 +17,13 @@ import { experience } from '../data/cv';
                 </h3>
                 <span class="chip">{job.period}</span>
               </div>
-              <ul>
-                {job.points.map((pt) => (
-                  <li>{pt}</li>
-                ))}
-              </ul>
+              {job.points.length > 0 && (
+                <ul>
+                  {job.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
         </div>

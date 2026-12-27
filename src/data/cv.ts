@@ -18,18 +18,19 @@ export interface Certification {
 
 export const profile = {
   name: 'Emmanuel Esplin',
-  headline: 'Business Analyst · Data Engineering & Automation',
+  headline: 'IT Manager · Data Engineering & Automation',
   // TODO: city, country (e.g. 'Johannesburg, South Africa')
   location: '',
-  // TODO: professional email address
-  email: '',
+  email: 'Emmanuelesplin@yahoo.com',
   // TODO: full LinkedIn URL
   linkedin: '',
   github: 'https://github.com/Emmanuel-Esplin',
+  // The CV sends hiring managers here; the site sends them on to GitHub.
+  website: 'https://emmanuel-esplin.github.io',
   summary:
-    'Business Analyst Intern at Fortress Real Estate Investments who started out capturing data by hand and now focuses on feature enhancements to the company\'s internal application. ' +
-    'I gather requirements and lead user acceptance testing for current and upcoming features and for automation work, including the budget process, ' +
-    'and help automate key Power BI reports so teams spend their time analysing data instead of preparing it. ' +
+    'IT Manager at Fortress Real Estate Investments, where I started out capturing data by hand and spent two years as a Business Analyst working with software developers and data teams on the company\'s internal application. ' +
+    'I gathered requirements and led user acceptance testing for feature enhancements and automation work, including the budget process, ' +
+    'and helped automate key Power BI reports so teams spend their time analysing data instead of preparing it. ' +
     'In my own projects I build data pipelines from raw source to dashboard, locally on DuckDB and on AWS with Terraform. ' +
     "The one closest to my work is a South African property lakehouse that benchmarks retail tenants' trading against national sales and inflation, reconciled to Stats SA's published figures. " +
     'I believe automation and AI should help people do better work, not replace them.',
@@ -55,7 +56,9 @@ export const education = {
   // TODO: confirm the exact qualification name as it appears on your certificate
   degree: 'Bachelor of Commerce in Business Informatics',
   institution: 'University of South Africa (Unisa)',
-  year: '2026',
+  // Qualification completed; the graduation ceremony follows a year later.
+  completed: '2026',
+  graduation: '2027',
   // Grouped so recruiters see the IT + business blend at a glance.
   modules: {
     'Information Systems': [
@@ -78,15 +81,22 @@ export const education = {
 // Write each point as action + result, e.g. 'Automated monthly sales report in Python, saving 4 hours per cycle'.
 export const experience: Experience[] = [
   {
+    role: 'IT Manager',
+    org: 'Fortress Real Estate Investments',
+    period: 'Jan 2027 – Present',
+    // TODO: add IT Manager responsibilities and results once you are in the role.
+    points: [],
+  },
+  {
     role: 'Business Analyst Intern',
     org: 'Fortress Real Estate Investments',
-    period: '2024 – Present',
+    period: '2024 – 2026',
     points: [
-      "Focus on feature enhancements to Fortress's internal application: gather requirements from business stakeholders for current and upcoming features, and translate them into technical specifications.",
-      'Lead user acceptance testing (UAT) of these enhancements, validating them against business requirements before release.',
-      'Train and support end users on new features to drive adoption after go-live.',
+      "Worked with software developers and data teams for two years on feature enhancements to Fortress's internal application: gathered requirements from business stakeholders for current and upcoming features, and translated them into technical specifications.",
+      'Led user acceptance testing (UAT) of these enhancements, validating them against business requirements before release.',
+      'Trained and supported end users on new features to drive adoption after go-live.',
       'Defined requirements and led UAT for the automation of the budget process, significantly shortening the budget cycle and giving the business time to analyse and validate budgets before sign-off.',
-      'Help automate key business reports in Power BI and validate them through UAT, so users spend their time analysing data rather than preparing it, which has surfaced and corrected historical data errors.',
+      'Helped automate key business reports in Power BI and validated them through UAT, so users spend their time analysing data rather than preparing it, which surfaced and corrected historical data errors.',
     ],
   },
   {
