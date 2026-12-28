@@ -13,6 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
+# CV saved by `npm run cv:pdf`: kept off the public repo
+*.pdf
+
 # environment variables
 .env
 .env.*

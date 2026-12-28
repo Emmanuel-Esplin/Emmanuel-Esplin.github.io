@@ -1,9 +1,9 @@
 # Emmanuel Esplin · CV & Portfolio
 
-Personal CV and project portfolio for an IT Manager and Business Informatics graduate focused on data and automation. The printable CV points hiring managers to the site, and the site points them to the code on GitHub.
+Personal CV and project portfolio for a Business Analyst and Business Informatics graduate focused on data and automation. The CV points hiring managers to the site, and the site points them to the code on GitHub.
 Built with [Astro](https://astro.build) + TypeScript and hosted free on GitHub Pages.
 
-**Live:** <https://emmanuel-esplin.github.io> · **Printable CV:** <https://emmanuel-esplin.github.io/cv>
+**Live:** <https://emmanuel-esplin.github.io> · **CV (view only):** <https://emmanuel-esplin.github.io/cv>
 
 ## Run locally
 
@@ -12,6 +12,7 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # static site in dist/
 npx astro check    # type-check
+npm run cv:pdf     # save the CV as Emmanuel-Esplin-CV.pdf (needs Chrome; git-ignored)
 ```
 
 ## Update content
@@ -33,7 +34,7 @@ src/
 ├─ components/    # one component per page section
 ├─ scripts/       # pipelines.ts: animated data-pipeline hero background
 ├─ layouts/       # Base.astro: SEO, fonts, scroll reveal
-├─ pages/         # index.astro (portfolio), cv.astro (print / ATS CV)
+├─ pages/         # index.astro (portfolio), cv.astro (view-only CV)
 └─ styles/        # global.css: HUD theme tokens
 ```
 

@@ -64,6 +64,12 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'dbt', 'DuckDB', 'Athena', 'Lambda', 'Step Functions', 'Terraform', 'Streamlit'],
     onCv: true,
+    image: {
+      src: '/projects/f1-race-dashboard.png',
+      alt: 'Streamlit dashboard of the 2026 Formula 1 season after round 23: 62 crashes, 272 minutes lost to crashes and 51 penalties, with the drivers\' championship by round',
+      width: 1400,
+      height: 965,
+    },
   },
   {
     repo: 'ai-pulse',
@@ -93,6 +99,12 @@ export const projects: Project[] = [
       'Runs locally on DuckDB and on AWS via Terraform: Lambda, Glue, Athena capped at 1 GB per query, and a daily Step Functions run with failure alerts',
     ],
     stack: ['Python', 'dbt', 'DuckDB', 'Athena', 'Lambda', 'Terraform', 'Streamlit'],
+    image: {
+      src: '/projects/ipl-cricket-dashboard.png',
+      alt: 'Streamlit dashboard of the 2026 IPL season: 74 matches, a strike rate of 156.3 and 1,426 sixes, with wins and losses for each team',
+      width: 1400,
+      height: 870,
+    },
   },
   {
     repo: 'nyc-taxi-pipeline',

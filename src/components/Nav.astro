@@ -14,7 +14,7 @@ const links = [
 <header class="nav">
   <div class="container nav-inner">
     <a href="#top" class="logo" aria-label="Back to top">EE<span>_</span></a>
-    <nav aria-label="Sections">
+    <nav class="bar-links" aria-label="Sections">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
@@ -26,6 +26,15 @@ const links = [
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
       <a href="/cv" class="btn cv-btn">CV</a>
+      <!-- Phones: every section link, one tap away. <details> works without JS. -->
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Sections">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
@@ -34,6 +43,20 @@ const links = [
   // Show the shortcut this visitor's keyboard actually uses.
   if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) {
     for (const k of document.querySelectorAll('.palette-btn kbd')) k.textContent = 'Ctrl K';
+  }
+
+  // Close the phone menu after a choice, a tap elsewhere or Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (!menu.contains(t) || t.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
   }
 </script>
 
@@ -128,10 +151,64 @@ const links = [
       animation: none;
     }
   }
+  .menu {
+    display: none;
+  }
   @media (max-width: 760px) {
-    nav,
+    .bar-links,
     .palette-btn kbd {
       display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .cv-btn,
+    .palette-btn,
+    .menu summary {
+      height: 44px;
+    }
+    .palette-btn {
+      min-width: 44px;
+      justify-content: center;
+    }
+    .menu summary {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      list-style: none;
+      cursor: pointer;
+    }
+    .menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .menu[open] summary {
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+    .menu nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .menu ul {
+      display: grid;
+      gap: 0;
+      padding: 8px 16px;
+    }
+    .menu nav a {
+      display: block;
+      padding: 13px 0;
+      font-size: 1rem;
+      color: var(--fg);
     }
   }
 </style>
