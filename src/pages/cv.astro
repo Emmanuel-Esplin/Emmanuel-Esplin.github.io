@@ -1,8 +1,12 @@
 ---
-// Plain, single-column CV for recruiters and ATS parsers. Print to PDF with Ctrl/Cmd + P.
+// Plain, single-column CV. Visitors can view it but the published page doesn't print;
+// `npm run cv:pdf` saves the PDF locally. This deters casual saving only: a public
+// page can always be copied or screenshotted.
 import { profile, education, experience, certifications, skills } from '../data/cv';
 import { projects } from '../data/projects';
 
+// Printing works only on the local dev server.
+const printable = import.meta.env.DEV;
 const cvProjects = projects.filter((p) => p.onCv);
 // The CV points hiring managers to the website, which links on to GitHub.
 const contact = [profile.location, profile.email, profile.linkedin, profile.website].filter(Boolean);
@@ -18,11 +22,12 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.webs
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
   </head>
-  <body>
+  <body class:list={{ 'view-only': !printable }}>
     <div class="toolbar">
       <a href="/">← Back to site</a>
-      <button id="print-cv" type="button">Save as PDF</button>
+      <span>View only</span>
     </div>
+    {!printable && <p class="print-notice">This CV is view-only: {profile.website}/cv. For a copy, email {profile.email}.</p>}
 
     <main>
       <header>
@@ -123,11 +128,6 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.webs
       }
     </main>
 
-    <script>
-      // Inline onclick handlers are blocked by the Content Security Policy.
-      document.getElementById('print-cv')?.addEventListener('click', () => window.print());
-    </script>
-
     <style is:global>
       body {
         margin: 0;
@@ -149,14 +149,12 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.webs
       .toolbar a {
         color: #1d4ed8;
       }
-      .toolbar button {
-        font: inherit;
-        padding: 8px 16px;
-        border: 0;
-        border-radius: 4px;
-        background: #1d4ed8;
-        color: #fff;
-        cursor: pointer;
+      .toolbar span {
+        color: #475569;
+        font-size: 0.85rem;
+      }
+      .print-notice {
+        display: none;
       }
       main {
         max-width: 800px;
@@ -227,6 +225,7 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.webs
       }
       @media print {
         @page {
+          size: A4;
           margin: 14mm;
         }
         body {
@@ -241,6 +240,12 @@ const contact = [profile.location, profile.email, profile.linkedin, profile.webs
           padding: 0;
           max-width: none;
           margin: 0;
+        }
+        .view-only main {
+          display: none;
+        }
+        .view-only .print-notice {
+          display: block;
         }
       }
     </style>

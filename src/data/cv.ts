@@ -1,5 +1,5 @@
 // Single source of truth for the CV. Edit this file to update both the
-// portfolio (/) and the printable CV (/cv). Leave a field empty ('' or [])
+// portfolio (/) and the CV (/cv). Leave a field empty ('' or [])
 // and the site hides it rather than showing a placeholder.
 
 export interface Experience {
@@ -18,7 +18,7 @@ export interface Certification {
 
 export const profile = {
   name: 'Emmanuel Esplin',
-  headline: 'IT Manager · Data Engineering & Automation',
+  headline: 'Business Analyst · Data Engineering & Automation',
   // TODO: city, country (e.g. 'Johannesburg, South Africa')
   location: '',
   email: 'Emmanuelesplin@yahoo.com',
@@ -28,13 +28,13 @@ export const profile = {
   // The CV sends hiring managers here; the site sends them on to GitHub.
   website: 'https://emmanuel-esplin.github.io',
   summary:
-    'IT Manager at Fortress Real Estate Investments, where I started out capturing data by hand and spent two years as a Business Analyst working with software developers and data teams on the company\'s internal application. ' +
-    'I gathered requirements and led user acceptance testing for feature enhancements and automation work, including the budget process, ' +
-    'and helped automate key Power BI reports so teams spend their time analysing data instead of preparing it. ' +
+    'Business Analyst at Fortress Real Estate Investments, where I started out capturing data by hand and have spent two years working with software developers and data teams on the company\'s internal application. ' +
+    'I gather requirements and lead user acceptance testing for feature enhancements and automation work, including the budget process, ' +
+    'and have helped automate key Power BI reports so teams spend their time analysing data instead of preparing it. ' +
     'In my own projects I build data pipelines from raw source to dashboard, locally on DuckDB and on AWS with Terraform. ' +
     "The one closest to my work is a South African property lakehouse that benchmarks retail tenants' trading against national sales and inflation, reconciled to Stats SA's published figures. " +
     'I believe automation and AI should help people do better work, not replace them.',
-  openTo: 'Open to junior data engineering, data analyst and BI roles.',
+  openTo: 'Open to data engineering and data roles.',
 };
 
 export const pillars = [
@@ -83,7 +83,7 @@ export const experience: Experience[] = [
   {
     role: 'IT Manager',
     org: 'Fortress Real Estate Investments',
-    period: 'Jan 2027 – Present',
+    period: 'From Jan 2027',
     // TODO: add IT Manager responsibilities and results once you are in the role.
     points: [],
   },

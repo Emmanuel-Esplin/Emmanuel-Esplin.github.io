@@ -42,7 +42,7 @@ const projectCommands: Command[] = projects.flatMap((p) => {
 });
 
 const actions: Command[] = [
-  { label: 'Download CV', hint: '/cv', icon: '↓', action: 'link', value: '/cv', keys: 'resume pdf print' },
+  { label: 'View CV', hint: '/cv', icon: '→', action: 'link', value: '/cv', keys: 'resume pdf' },
   { label: 'Open GitHub profile', hint: 'github ↗', icon: '↗', action: 'open', value: profile.github },
   { label: 'Copy GitHub link', hint: 'copy', icon: '⧉', action: 'copy', value: profile.github, keys: 'share' },
   ...(profile.email
